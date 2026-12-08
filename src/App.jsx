@@ -11,6 +11,7 @@ import ScrollToTop from './components/ScrollToTop'
 import Home from './pages/Home'
 import TCS from './pages/projects/TCS'
 import Cherp from './pages/projects/Cherp'
+import MediaKit from './pages/projects/MediaKit'
 
 function App() {
 
@@ -33,6 +34,11 @@ function App() {
         <Route
           path="/projects/cherp"
           element={<Cherp />}
+        />
+
+        <Route
+          path="/projects/media-kit"
+          element={<MediaKit />}
         />
 
       </Routes>

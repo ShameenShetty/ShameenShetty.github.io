@@ -214,6 +214,37 @@ function Home() {
                         link="/projects/cherp"
                     />
 
+                    <ProjectCard
+                        title="MediaKit - Desktop Media Utility"
+
+                        summary="
+                        Cross-platform desktop GUI bundling native
+                        CLI media tools for format conversion,
+                        batch processing, clipping, and upscaling.
+                        "
+
+                        components={[
+                            "Tauri v2 Desktop GUI",
+                            "FFmpeg & FFprobe Sidecars",
+                            "Batch Media Processing Pipeline"
+                        ]}
+
+                        technologies={[
+                            "Tauri",
+                            "Rust",
+                            "React",
+                            "TypeScript"
+                        ]}
+
+                        tags={[
+                            "Desktop App",
+                            "Media Processing",
+                            "Batch Workflows"
+                        ]}
+
+                        link="/projects/media-kit"
+                    />
+
                 </div>
 
             </section>
