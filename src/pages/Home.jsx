@@ -1,256 +1,260 @@
-import ProjectCard from '../components/ProjectCard'
+import {
+    Box,
+    Button,
+    Card,
+    Container,
+    Group,
+    SimpleGrid,
+    Stack,
+    Text,
+    Title,
+} from '@mantine/core';
+import ProjectCard from '../components/ProjectCard';
+import classes from './Home.module.css';
+
+const SKILLS = [
+    {
+        category: 'Languages',
+        items: 'C++, Dart, JavaScript/TypeScript, Python',
+    },
+    {
+        category: 'Frontend',
+        items: 'Flutter, React, HTML, CSS',
+    },
+    {
+        category: 'Backend',
+        items: 'Node.js, REST APIs',
+    },
+    {
+        category: 'Database',
+        items: 'MySQL, SQLite',
+    },
+];
 
 function Home() {
-
     return (
-        <div className="app">
-
+        <Box w="100%" bg="#FFFCF5" c="#1C1610">
             {/* HERO */}
-
-            <section className="hero">
-
-                <div className="hero-content">
-
-                    <p className="hero-subtitle">
+            <Box
+                component="section"
+                mih="92vh"
+                py={{ base: '4rem', md: 0 }}
+                px={{ base: '8%', md: '10%' }}
+                style={{ display: 'flex', alignItems: 'center' }}
+            >
+                <Container size={900} p={0} m={0}>
+                    <Text
+                        c="#C0392B"
+                        fz="1rem"
+                        fw={700}
+                        lts="1px"
+                        tt="uppercase"
+                        mb="1rem"
+                    >
                         Full-Stack & Flutter Developer
-                    </p>
+                    </Text>
 
-                    <h1>
+                    <Title
+                        order={1}
+                        fz={{ base: '3.8rem', md: '5.5rem' }}
+                        lh={1.02}
+                        lts="-3px"
+                        mb="1.5rem"
+                    >
                         Shameen Shetty
-                    </h1>
+                    </Title>
 
-                    <p className="hero-description">
-                        Building production-grade systems
-                        in ERP, Fintech, Logistics, and
-                        Offline-First distributed
-                        architectures.
-                    </p>
+                    <Text
+                        fz={{ base: '1.1rem', md: '1.3rem' }}
+                        lh={1.9}
+                        c="#4A3F33"
+                        maw={750}
+                        mb="2.5rem"
+                    >
+                        Building production-grade systems in ERP, Fintech, Logistics, and
+                        Offline-First distributed architectures.
+                    </Text>
 
-                    <div className="hero-buttons">
-
-                        <a
-                            href="https://github.com/ShameenShetty"
+                    <Group gap="1rem" wrap="wrap">
+                        <Button
+                            component="a"
+                            href="https://github.com"
                             target="_blank"
                             rel="noreferrer"
+                            variant="default"
+                            size="lg"
+                            radius={12}
+                            className={classes.heroButton}
                         >
                             GitHub
-                        </a>
+                        </Button>
 
-                        <a
-                            href="https://www.linkedin.com/in/shameen-shetty-7648791a4/"
+                        <Button
+                            component="a"
+                            href="https://linkedin.com"
                             target="_blank"
                             rel="noreferrer"
+                            variant="default"
+                            size="lg"
+                            radius={12}
+                            className={classes.heroButton}
                         >
                             LinkedIn
-                        </a>
+                        </Button>
 
-                        <a href="/resume.pdf">
+                        <Button
+                            component="a"
+                            href="/resume.pdf"
+                            variant="default"
+                            size="lg"
+                            radius={12}
+                            className={classes.heroButton}
+                        >
                             Resume
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </section>
+                        </Button>
+                    </Group>
+                </Container>
+            </Box>
 
             {/* ABOUT */}
-
-            <section className="section">
-
-                <h2>
+            <Box
+                component="section"
+                bg="#FFF6E0"
+                py={{ base: '4rem', md: '5rem' }}
+                px={{ base: '8%', md: '10%' }}
+            >
+                <Title
+                    order={2}
+                    fz={{ base: '2rem', md: '2.5rem' }}
+                    lts="-1px"
+                    mb="2rem"
+                >
                     About Me
-                </h2>
+                </Title>
 
-                <p>
-                    I build scalable full-stack and mobile applications
-                    with a focus on offline-first systems,
-                    synchronization-heavy architectures, and
-                    production-ready engineering.
+                <Stack gap="lg" maw={850} c="#4A3F33" fz="1.1rem" lh={1.9}>
+                    <Text fz="inherit" lh="inherit">
+                        I build scalable full-stack and mobile applications with a focus on
+                        offline-first systems, synchronization-heavy architectures, and
+                        production-ready engineering.
+                    </Text>
 
-                    <br /><br />
+                    <Text fz="inherit" lh="inherit">
+                        I enjoy understanding how real-world operational problems translate
+                        into software systems and choosing technologies based on the
+                        requirements of the project rather than relying on a single stack
+                        for every use case.
+                    </Text>
 
-                    I enjoy understanding how real-world operational
-                    problems translate into software systems and
-                    choosing technologies based on the requirements
-                    of the project rather than relying on a single
-                    stack for every use case.
-
-                    <br /><br />
-
-                    My interests include distributed systems,
-                    scalable backend architectures, databases,
-                    synchronization workflows, and exploring tools
-                    specialized for different domains such as
-                    PostgreSQL, TimescaleDB for time-series data,
-                    React-based web platforms for SEO-focused
-                    applications, and Flutter with SQLite for
-                    responsive offline-first mobile systems that
-                    continue functioning reliably even with poor
-                    or unstable internet connectivity.
-                </p>
-
-            </section>
+                    <Text fz="inherit" lh="inherit">
+                        My interests include distributed systems, scalable backend
+                        architectures, databases, synchronization workflows, and exploring
+                        tools specialized for different domains such as PostgreSQL,
+                        TimescaleDB for time-series data, React-based web platforms for
+                        SEO-focused applications, and Flutter with SQLite for responsive
+                        offline-first mobile systems that continue functioning reliably even
+                        with poor or unstable internet connectivity.
+                    </Text>
+                </Stack>
+            </Box>
 
             {/* SKILLS */}
-
-            <section className="section">
-
-                <h2>
+            <Box
+                component="section"
+                py={{ base: '4rem', md: '5rem' }}
+                px={{ base: '8%', md: '10%' }}
+            >
+                <Title
+                    order={2}
+                    fz={{ base: '2rem', md: '2.5rem' }}
+                    lts="-1px"
+                    mb="2rem"
+                >
                     Skills
-                </h2>
+                </Title>
 
-                <div className="skills-grid">
-
-                    <div className="card">
-                        <h3>Languages</h3>
-
-                        <p>
-                            C++, Dart,
-                            JavaScript/TypeScript,
-                            Python
-                        </p>
-                    </div>
-
-                    <div className="card">
-                        <h3>Frontend</h3>
-
-                        <p>
-                            Flutter, React,
-                            HTML, CSS
-                        </p>
-                    </div>
-
-                    <div className="card">
-                        <h3>Backend</h3>
-
-                        <p>
-                            Node.js, REST APIs
-                        </p>
-                    </div>
-
-                    <div className="card">
-                        <h3>Database</h3>
-
-                        <p>
-                            MySQL, SQLite
-                        </p>
-                    </div>
-
-                </div>
-
-            </section>
+                <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }} spacing="1.5rem">
+                    {SKILLS.map((skill) => (
+                        <Card
+                            key={skill.category}
+                            radius={18}
+                            p="2rem"
+                            withBorder
+                            className={classes.card}
+                        >
+                            <Title order={3} fz="1.15rem" fw={700} mb="0.9rem">
+                                {skill.category}
+                            </Title>
+                            <Text c="#4A3F33" lh={1.8} fz="0.98rem">
+                                {skill.items}
+                            </Text>
+                        </Card>
+                    ))}
+                </SimpleGrid>
+            </Box>
 
             {/* PROJECTS */}
-
-            <section className="section">
-
-                <h2>
+            <Box
+                component="section"
+                bg="#FFF6E0"
+                py={{ base: '4rem', md: '5rem' }}
+                px={{ base: '8%', md: '10%' }}
+            >
+                <Title
+                    order={2}
+                    fz={{ base: '2rem', md: '2.5rem' }}
+                    lts="-1px"
+                    mb="2rem"
+                >
                     Projects
-                </h2>
+                </Title>
 
-                <div className="projects-grid">
-
+                <SimpleGrid cols={{ base: 1, md: 3 }} spacing="1.5rem">
                     <ProjectCard
                         title="TCS - Ticket Collection System"
-
-                        summary="
-                        Offline-first distributed
-                        ticketing ecosystem involving
-                        mobile devices, cloud
-                        synchronization, and depot
-                        management software.
-                        "
-
+                        accent='red'
+                        summary="Offline-first distributed ticketing ecosystem involving mobile devices, cloud synchronization, and depot management software."
                         components={[
-                            "Mobile Ticketing Application",
-                            "Cloud Synchronization Server",
-                            "Depot Manager Desktop Software"
+                            'Mobile Ticketing Application',
+                            'Cloud Synchronization Server',
+                            'Depot Manager Desktop Software',
                         ]}
-
-                        technologies={[
-                            "Flutter",
-                            "Node.js",
-                            "MySQL",
-                            "SQLite"
-                        ]}
-
-                        tags={[
-                            "Offline-First",
-                            "Distributed System",
-                            "Real-Time Sync"
-                        ]}
-
+                        technologies={['Flutter', 'Node.js', 'MySQL', 'SQLite']}
+                        tags={['Offline-First', 'Distributed System', 'Real-Time Sync']}
                         link="/projects/tcs"
                     />
 
                     <ProjectCard
                         title="ChERP - Poultry ERP"
-
-                        summary="
-                        ERP ecosystem for poultry
-                        inventory, trade management,
-                        and sales synchronization.
-                        "
-
+                        accent='yellow'
+                        summary="ERP ecosystem for poultry inventory, trade management, and sales synchronization."
                         components={[
-                            "ERP Web Application",
-                            "Sales Mobile App",
-                            "Cloud Backend Server"
+                            'ERP Web Application',
+                            'Sales Mobile App',
+                            'Cloud Backend Server',
                         ]}
-
-                        technologies={[
-                            "Flutter",
-                            "Node.js",
-                            "MySQL"
-                        ]}
-
-                        tags={[
-                            "ERP",
-                            "Business Management",
-                            "Offline Support"
-                        ]}
-
+                        technologies={['Flutter', 'Node.js', 'MySQL']}
+                        tags={['ERP', 'Business Management', 'Offline Support']}
                         link="/projects/cherp"
                     />
 
                     <ProjectCard
                         title="MediaKit - Desktop Media Utility"
-
-                        summary="
-                        Cross-platform desktop GUI bundling native
-                        CLI media tools for format conversion,
-                        batch processing, clipping, and upscaling.
-                        "
-
+                        accent='blue'
+                        summary="Cross-platform desktop GUI bundling native CLI media tools for format conversion, batch processing, clipping, and upscaling."
                         components={[
-                            "Tauri v2 Desktop GUI",
-                            "FFmpeg & FFprobe Sidecars",
-                            "Batch Media Processing Pipeline"
+                            'Tauri v2 Desktop GUI',
+                            'FFmpeg & FFprobe Sidecars',
+                            'Batch Media Processing Pipeline',
                         ]}
-
-                        technologies={[
-                            "Tauri",
-                            "Rust",
-                            "React",
-                            "TypeScript"
-                        ]}
-
-                        tags={[
-                            "Desktop App",
-                            "Media Processing",
-                            "Batch Workflows"
-                        ]}
-
+                        technologies={['Tauri', 'Rust', 'React', 'TypeScript']}
+                        tags={['Desktop App', 'Media Processing', 'Batch Workflows']}
                         link="/projects/media-kit"
                     />
-
-                </div>
-
-            </section>
-
-        </div>
-    )
+                </SimpleGrid>
+            </Box>
+        </Box>
+    );
 }
 
-export default Home
+export default Home;

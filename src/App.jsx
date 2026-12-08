@@ -1,6 +1,3 @@
-import './App.css'
-import './pages/projects/ProjectPage.css'
-
 import {
   Routes,
   Route

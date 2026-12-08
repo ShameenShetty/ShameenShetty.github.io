@@ -1,5 +1,24 @@
-import { Link } from 'react-router-dom'
-import './ProjectCard.css'
+import { Badge, Box, Card, Group, List, Stack, Text, Title } from '@mantine/core';
+import { Link } from 'react-router-dom';
+import classes from './ProjectCard.module.css';
+
+const ACCENT_STYLES = {
+    red: {
+        bar: '#C0392B',
+        tagBg: '#FDECEA',
+        tagText: '#962D22',
+    },
+    yellow: {
+        bar: '#F5A800',
+        tagBg: '#FFF6E0',
+        tagText: '#C8820A',
+    },
+    blue: {
+        bar: '#2563EB',
+        tagBg: '#EDF4FF',
+        tagText: '#1D4ED8',
+    },
+};
 
 function ProjectCard({
     title,
@@ -7,56 +26,115 @@ function ProjectCard({
     components,
     technologies,
     tags,
-    link
+    link,
+    accent = 'yellow',
 }) {
+    const themeAccent = ACCENT_STYLES[accent] || ACCENT_STYLES.yellow;
+
     return (
-        <Link
-            className="project-card"
+        <Card
+            component={Link}
             to={link}
+            radius={18}
+            p="2rem"
+            withBorder
+            td="none"
+            c="#1C1610"
+            className={`${classes.card} ${classes[accent] || ''}`}
+            style={{ position: 'relative' }}
         >
-            <div className="section-header">
-                <h3>{title}</h3>
+            {/* Subtle Top Accent Bar */}
+            <Box
+                pos="absolute"
+                top={0}
+                left={0}
+                right={0}
+                h={4}
+                bg={themeAccent.bar}
+            />
 
-                <p className="project-summary">
-                    {summary}
-                </p>
-            </div>
+            <Stack gap="lg" h="100%" justify="space-between">
+                <Stack gap="md">
+                    {/* Header */}
+                    <Box>
+                        <Title order={3} fz="1.25rem" fw={700} mb="0.5rem" c="#1C1610">
+                            {title}
+                        </Title>
+                        <Text fz="0.98rem" lh={1.7} c="#4A3F33">
+                            {summary}
+                        </Text>
+                    </Box>
 
-            <div className="project-section">
-                <h4>Components</h4>
+                    {/* Components List */}
+                    <Box>
+                        <Text
+                            fz="0.75rem"
+                            fw={700}
+                            tt="uppercase"
+                            lts="0.8px"
+                            c="#8A7B68"
+                            mb="0.4rem"
+                        >
+                            Components
+                        </Text>
+                        <List size="sm" spacing={4} c="#4A3F33">
+                            {components.map((component, index) => (
+                                <List.Item key={index}>{component}</List.Item>
+                            ))}
+                        </List>
+                    </Box>
+                </Stack>
 
-                <ul>
-                    {components.map((component, index) => (
-                        <li key={index}>
-                            {component}
-                        </li>
-                    ))}
-                </ul>
-            </div>
+                {/* Badges */}
+                <Stack gap="sm">
+                    {/* Technologies (Consistent Warm Amber Pills) */}
+                    <Group gap="xs">
+                        {technologies.map((tech, index) => (
+                            <Badge
+                                key={index}
+                                variant="light"
+                                radius="md"
+                                size="md"
+                                fw={600}
+                                styles={{
+                                    root: {
+                                        backgroundColor: '#FFFDF8',
+                                        color: '#4A3F33',
+                                        border: '1px solid #E5D9C0',
+                                        textTransform: 'none',
+                                    },
+                                }}
+                            >
+                                {tech}
+                            </Badge>
+                        ))}
+                    </Group>
 
-            <div className="project-technologies">
-                {technologies.map((tech, index) => (
-                    <span
-                        key={index}
-                        className="tech-badge"
-                    >
-                        {tech}
-                    </span>
-                ))}
-            </div>
-
-            <div className="project-tags">
-                {tags.map((tag, index) => (
-                    <span
-                        key={index}
-                        className="tag-badge"
-                    >
-                        {tag}
-                    </span>
-                ))}
-            </div>
-        </Link>
-    )
+                    {/* Tags (Project-Specific Theme Pills) */}
+                    <Group gap="xs">
+                        {tags.map((tag, index) => (
+                            <Badge
+                                key={index}
+                                variant="light"
+                                radius="xl"
+                                size="sm"
+                                fw={600}
+                                styles={{
+                                    root: {
+                                        backgroundColor: themeAccent.tagBg,
+                                        color: themeAccent.tagText,
+                                        textTransform: 'none',
+                                    },
+                                }}
+                            >
+                                {tag}
+                            </Badge>
+                        ))}
+                    </Group>
+                </Stack>
+            </Stack>
+        </Card>
+    );
 }
 
-export default ProjectCard
+export default ProjectCard;

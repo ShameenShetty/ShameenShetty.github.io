@@ -1,0 +1,30 @@
+.card {
+    display: block;
+    background-color: #ffffff;
+    border-color: #e5d9c0;
+    box-shadow: 0 2px 6px rgba(28, 22, 16, 0.04);
+    overflow: hidden;
+    transition:
+        transform 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.red:hover {
+    border-color: #c0392b;
+    box-shadow: 0 12px 30px rgba(192, 57, 43, 0.12);
+}
+
+.yellow:hover {
+    border-color: #f5a800;
+    box-shadow: 0 12px 30px rgba(245, 168, 0, 0.14);
+}
+
+.blue:hover {
+    border-color: #2563eb;
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.12);
+}
