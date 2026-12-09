@@ -15,11 +15,15 @@ import classes from './Home.module.css';
 const SKILLS = [
     {
         category: 'Languages',
-        items: 'C++, Dart, JavaScript/TypeScript, Python',
+        items: 'Dart, JavaScript/TypeScript, Rust',
     },
     {
         category: 'Frontend',
         items: 'Flutter, React, HTML, CSS',
+    },
+    {
+        category: 'Desktop',
+        items: 'Tauri (Sidecars & Embedded Binaries)',
     },
     {
         category: 'Backend',
@@ -134,26 +138,24 @@ function Home() {
 
                 <Stack gap="lg" maw={850} c="#4A3F33" fz="1.1rem" lh={1.9}>
                     <Text fz="inherit" lh="inherit">
-                        I build scalable full-stack and mobile applications with a focus on
-                        offline-first systems, synchronization-heavy architectures, and
-                        production-ready engineering.
+                        I build scalable full-stack, mobile, and desktop applications with a focus on
+                        real-world operational workflows, synchronization
+                        architectures, and production-ready engineering.
                     </Text>
 
                     <Text fz="inherit" lh="inherit">
-                        I enjoy understanding how real-world operational problems translate
-                        into software systems and choosing technologies based on the
-                        requirements of the project rather than relying on a single stack
-                        for every use case.
+                        I enjoy translating practical business and field requirements into software
+                        systems and choosing tools based on the problem rather than forcing a single
+                        stack everywhere. While I previously leaned on Flutter more broadly, I now use
+                        React for web applications—where SEO and web ergonomics matter—Flutter with
+                        SQLite for offline-first mobile apps, and Tauri for lightweight desktop
+                        applications.
                     </Text>
 
                     <Text fz="inherit" lh="inherit">
-                        My interests include distributed systems, scalable backend
-                        architectures, databases, synchronization workflows, and exploring
-                        tools specialized for different domains such as PostgreSQL,
-                        TimescaleDB for time-series data, React-based web platforms for
-                        SEO-focused applications, and Flutter with SQLite for responsive
-                        offline-first mobile systems that continue functioning reliably even
-                        with poor or unstable internet connectivity.
+                        My broader interests include distributed systems, backend architecture, relational
+                        databases, synchronization workflows, and exploring tools like PostgreSQL
+                        alongside my core stack.
                     </Text>
                 </Stack>
             </Box>
